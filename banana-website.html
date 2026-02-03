@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍌 BANANA PARADISE 🍌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFE082 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .banana-bg {
+            position: fixed;
+            font-size: 100px;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        header {
+            background: linear-gradient(90deg, #FFD54F, #FFA726);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 4em;
+            color: #6D4C41;
+            text-shadow: 3px 3px 0px #FFE082;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #5D4037;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            border: 4px solid #FFD54F;
+        }
+
+        h2 {
+            color: #F57C00;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .fact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, #FFF9C4, #FFECB3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px solid #FFB74D;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .fact-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .banana-counter {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #FFE082, #FFD54F);
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .counter-display {
+            font-size: 5em;
+            color: #E65100;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .banana-button {
+            background: #FF6F00;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .banana-button:hover {
+            background: #E65100;
+            transform: scale(1.1);
+        }
+
+        .banana-button:active {
+            transform: scale(0.95);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .banana-item {
+            text-align: center;
+            padding: 20px;
+            background: #FFF9C4;
+            border-radius: 15px;
+            border: 3px solid #FFB74D;
+            transition: transform 0.3s;
+        }
+
+        .banana-item:hover {
+            transform: rotate(-5deg) scale(1.05);
+        }
+
+        .emoji {
+            font-size: 4em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #FFB74D;
+            color: #5D4037;
+            font-size: 1.2em;
+            margin-top: 50px;
+        }
+
+        .peel-animation {
+            animation: peel 3s infinite;
+        }
+
+        @keyframes peel {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        .recipe {
+            background: #FFFDE7;
+            padding: 15px;
+            border-left: 5px solid #FF6F00;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background bananas -->
+    <div class="banana-bg" style="top: 10%; left: 5%;">🍌</div>
+    <div class="banana-bg" style="top: 20%; right: 10%; animation-delay: 2s;">🍌</div>
+    <div class="banana-bg" style="top: 60%; left: 15%; animation-delay: 4s;">🍌</div>
+    <div class="banana-bg" style="top: 70%; right: 5%; animation-delay: 6s;">🍌</div>
+
+    <header>
+        <h1>🍌 BANANA PARADISE 🍌</h1>
+        <p class="subtitle">The Ultimate Banana Experience!</p>
+    </header>
+
+    <div class="container">
+        <!-- Banana Counter -->
+        <div class="banana-counter">
+            <h2>🍌 Banana Click Counter 🍌</h2>
+            <div class="counter-display" id="counter">0</div>
+            <button class="banana-button" onclick="addBanana()">CLICK FOR BANANA!</button>
+            <p style="margin-top: 20px; font-size: 1.2em; color: #E65100;">Bananas collected: <span id="bananaCount">0</span></p>
+        </div>
+
+        <!-- Fun Facts -->
+        <div class="section">
+            <h2><span class="peel-animation">🍌</span> Amazing Banana Facts</h2>
+            <div class="fact-grid">
+                <div class="fact-card">
+                    <h3>📊 Did You Know?</h3>
+                    <p>Bananas are berries, but strawberries aren't!</p>
+                </div>
+                <div class="fact-card">
+                    <h3>🌍 World Record</h3>
+                    <p>India produces over 30 million tons of bananas yearly!</p>
+                </div>
+                <div class="fact-card">
+                    <h3>😊 Happy Fruit</h3>
+                    <p>Bananas contain tryptophan which helps produce serotonin!</p>
+                </div>
+                <div class="fact-card">
+                    <h3>🎯 Perfect Snack</h3>
+                    <p>A medium banana has about 105 calories!</p>
+                </div>
+                <div class="fact-card">
+                    <h3>🌱 Ancient Fruit</h3>
+                    <p>Bananas have been around for over 4,000 years!</p>
+                </div>
+                <div class="fact-card">
+                    <h3>🏃 Energy Boost</h3>
+                    <p>Athletes love bananas for quick energy!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banana Types -->
+        <div class="section">
+            <h2>🎨 Types of Bananas</h2>
+            <div class="gallery">
+                <div class="banana-item">
+                    <span class="emoji">🍌</span>
+                    <h3>Cavendish</h3>
+                    <p>The classic yellow banana we all know!</p>
+                </div>
+                <div class="banana-item">
+                    <span class="emoji">🟢</span>
+                    <h3>Plantain</h3>
+                    <p>Perfect for cooking!</p>
+                </div>
+                <div class="banana-item">
+                    <span class="emoji">🔴</span>
+                    <h3>Red Banana</h3>
+                    <p>Sweet and creamy!</p>
+                </div>
+                <div class="banana-item">
+                    <span class="emoji">👶</span>
+                    <h3>Baby Banana</h3>
+                    <p>Tiny but mighty!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipes -->
+        <div class="section">
+            <h2>🍳 Banana Recipes</h2>
+            <div class="recipe">
+                <h3>🥞 Banana Pancakes</h3>
+                <p>Mash 2 bananas, mix with 2 eggs, cook like regular pancakes. Simple and delicious!</p>
+            </div>
+            <div class="recipe">
+                <h3>🍦 Banana Ice Cream</h3>
+                <p>Freeze sliced bananas, blend until smooth. Add cocoa powder for chocolate version!</p>
+            </div>
+            <div class="recipe">
+                <h3>🍞 Banana Bread</h3>
+                <p>Classic comfort food! Mash 3 ripe bananas, mix with flour, sugar, eggs, and bake!</p>
+            </div>
+            <div class="recipe">
+                <h3>🥤 Banana Smoothie</h3>
+                <p>Blend banana with milk, honey, and ice. Add peanut butter for extra protein!</p>
+            </div>
+        </div>
+
+        <!-- Benefits -->
+        <div class="section">
+            <h2>💪 Health Benefits</h2>
+            <div class="fact-grid">
+                <div class="fact-card">
+                    <h3>🫀 Heart Health</h3>
+                    <p>Rich in potassium for a healthy heart!</p>
+                </div>
+                <div class="fact-card">
+                    <h3>🧠 Brain Power</h3>
+                    <p>Vitamin B6 supports brain function!</p>
+                </div>
+                <div class="fact-card">
+                    <h3>💪 Energy</h3>
+                    <p>Natural sugars provide quick energy!</p>
+                </div>
+                <div class="fact-card">
+                    <h3>🌾 Digestion</h3>
+                    <p>High in fiber for digestive health!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🍌 Made with love for banana enthusiasts worldwide! 🍌</p>
+        <p>Keep calm and eat bananas! 🍌✨</p>
+    </footer>
+
+    <script>
+        let count = 0;
+        let bananas = 0;
+
+        function addBanana() {
+            count++;
+            bananas++;
+            document.getElementById('counter').textContent = count;
+            document.getElementById('bananaCount').textContent = bananas;
+            
+            // Create floating banana animation
+            const banana = document.createElement('div');
+            banana.textContent = '🍌';
+            banana.style.position = 'fixed';
+            banana.style.left = Math.random() * window.innerWidth + 'px';
+            banana.style.top = '100%';
+            banana.style.fontSize = '40px';
+            banana.style.zIndex = '1000';
+            banana.style.pointerEvents = 'none';
+            banana.style.transition = 'all 2s ease-out';
+            document.body.appendChild(banana);
+            
+            setTimeout(() => {
+                banana.style.top = '-100px';
+                banana.style.transform = 'rotate(360deg)';
+                banana.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => {
+                banana.remove();
+            }, 2000);
+        }
+
+        // Easter egg: Konami code for banana rain
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+            
+            if (konamiCode.join('') === konamiSequence.join('')) {
+                bananaRain();
+            }
+        });
+
+        function bananaRain() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const banana = document.createElement('div');
+                    banana.textContent = '🍌';
+                    banana.style.position = 'fixed';
+                    banana.style.left = Math.random() * window.innerWidth + 'px';
+                    banana.style.top = '-50px';
+                    banana.style.fontSize = (30 + Math.random() * 40) + 'px';
+                    banana.style.zIndex = '1000';
+                    banana.style.pointerEvents = 'none';
+                    banana.style.transition = 'all 3s linear';
+                    document.body.appendChild(banana);
+                    
+                    setTimeout(() => {
+                        banana.style.top = '100vh';
+                        banana.style.transform = 'rotate(' + (Math.random() * 720) + 'deg)';
+                    }, 10);
+                    
+                    setTimeout(() => {
+                        banana.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
